@@ -205,7 +205,7 @@ export default function HomeScreen({ navigation }) {
         </View>
 
         <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate("MapView")}>
-          <Ionicons name="location-outline" size={22} color="#747688" />
+          <Ionicons name="map-outline" size={22} color="#747688" />
           <Text style={styles.navLabel}>Map</Text>
         </TouchableOpacity>
 

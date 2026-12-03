@@ -3,7 +3,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const LocationContext = createContext(null);
 
-const DEFAULT_LOCATION = { city: "New York", country: "USA" };
+const DEFAULT_LOCATION = { city: "Da Nang", country: "Vietnam" };
 const STORAGE_KEY = "eventhub_selected_location";
 
 export function LocationProvider({ children }) {
@@ -16,7 +16,17 @@ export function LocationProvider({ children }) {
     (async () => {
       try {
         const stored = await AsyncStorage.getItem(STORAGE_KEY);
-        if (stored) setLocationState(JSON.parse(stored));
+        if (stored) {
+          const savedLocation = JSON.parse(stored);
+
+          // Chuyen gia tri mac dinh cu New York sang Da Nang
+          if (savedLocation?.city === "New York" && savedLocation?.country === "USA") {
+            setLocationState(DEFAULT_LOCATION);
+            await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_LOCATION));
+          } else {
+            setLocationState(savedLocation);
+          }
+        }
       } catch (e) {
         console.warn("Không đọc được vị trí đã lưu:", e.message);
       } finally {
