@@ -1,0 +1,65 @@
+﻿# Dependencies
+node_modules/
+**/node_modules/
+
+# Expo
+.expo/
+.expo-shared/
+dist/
+web-build/
+
+# Environment and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+
+# Database and backups
+*.sqlite
+*.sqlite3
+*.db
+*.db3
+*.sqlite-*
+*.db-*
+**/*backup*
+**/*before-*
+
+# Uploaded user data
+backend/uploads/
+uploads/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+*.log
+
+# Build output
+android/.gradle/
+android/app/build/
+ios/Pods/
+build/
+
+# Keys and certificates
+*.pem
+*.key
+*.keystore
+*.jks
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Local backup and audit files
+*.bak
+font-audit-details.txt
+font-fix-review*.txt
+
+# Local account maintenance script - contains credentials
+backend/update_accounts.js
+
+!**/.env.example
